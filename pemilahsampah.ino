@@ -38,7 +38,7 @@ void setup() {
   pemilahServo.write(SUDUT_NETRAL);
 
   Serial.println("==================================================");
-  Serial.println("   SMART TRASH BIN (NETRAL 110°) - SIAP!        ");
+  Serial.println("   SMART TRASH OTOMATIS SIAP!        ");
   Serial.println("==================================================\n");
 }
 
@@ -70,7 +70,7 @@ void loop() {
     if (statusLogam == HIGH) {
       // Kondisi Logam / Anorganik -> Miring curam ke Kanan (175°)
       Serial.println("--------------------------------------------------");
-      Serial.println("⚠️  HASIL: Anorganik / Logam! Miring ke KANAN (175°) ");
+      Serial.println(" HASIL: Anorganik / Logam! Sampah Akan ke Kanan! ");
       Serial.println("--------------------------------------------------");
       
       pemilahServo.write(SUDUT_ANORGANIK);
@@ -79,7 +79,7 @@ void loop() {
     } else {
       // Kondisi Non-Logam / Organik -> Miring ke Kiri (60°)
       Serial.println("--------------------------------------------------");
-      Serial.println("🍃 HASIL: Organik! Miring ke KIRI (60°)           ");
+      Serial.println(" HASIL: Organik / Non Logam!  Sampah Akan ke Kiri ");
       Serial.println("--------------------------------------------------");
       
       pemilahServo.write(SUDUT_ORGANIK);
@@ -87,7 +87,7 @@ void loop() {
     }
 
     // 5. Kembalikan jungkat-jungkit ke posisi netral (110°)
-    Serial.println("[🔄] Mengembalikan jungkat-jungkit ke posisi netral.\n");
+    Serial.println("jungkat-jungkit akan ke posisi netral.\n");
     pemilahServo.write(SUDUT_NETRAL);
     delay(1000); 
 
